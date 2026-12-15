@@ -2,6 +2,8 @@
 
 A browser voice assistant that listens through the microphone and watches through the webcam. It detects speech with Silero VAD, filters video to the informative frames, answers with streamed speech, and stops instantly when you talk over it. Everything runs on asyncio + WebSockets, with swappable local or API model adapters.
 
+**[▶ Demo video](https://drive.google.com/file/d/1E59ffNB_W8Peh-6rwT3nzocqjEEfx8V3/view?usp=sharing)** — spoken turns, conversational context, barge-in, and the live latency panel.
+
 **Read first:** [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) — design, methodology, results and limitations. Then [`reports/results/`](reports/results/) for the raw measurement files.
 
 > **Status, plainly.**
