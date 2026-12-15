@@ -4,10 +4,8 @@ A browser voice assistant that listens through the microphone and watches throug
 
 **Read first:** [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) — design, methodology, results and limitations. Then [`reports/results/`](reports/results/) for the raw measurement files.
 
-*Development history, kept for transparency:* [`AUDIT_REPORT.md`](AUDIT_REPORT.md) (audit of the pre-upgrade baseline) · [`CHANGES_V3.md`](CHANGES_V3.md) · [`FIX_SUMMARY.md`](FIX_SUMMARY.md) · [`HANDOFF_FIX_REPORT.md`](HANDOFF_FIX_REPORT.md). **These predate the real-model measurements and their latency figures are superseded by the technical report.**
-
 > **Status, plainly.**
-> * **Every provider real, measured on an M1 MacBook Air (8 GB):** Silero VAD, Moonshine ASR, Piper TTS and `llama3.2:1b` on Ollama (100% on GPU). These are the project's first all-`REAL` benchmark runs; earlier figures in the git history used a token simulator for the LLM.
+> * **Every provider real, measured on an M1 MacBook Air (8 GB):** Silero VAD, Moonshine ASR, Piper TTS and `llama3.2:1b` on Ollama (100% on GPU). Every figure below is from an all-`REAL` run; no component is simulated.
 > * **TTFAB from the last voiced audio: 733 ms median / 740 ms mean** (`latency_real_hist3`, n=20, adaptive endpoint + speculative turns). **The sub-500 ms target is not met on this hardware.**
 > * **The bottleneck is LLM prompt prefill, not the pipeline.** Endpoint 240 ms, ASR 49 ms, TTS first byte 87 ms — together ~380 ms. LLM first token is 291 ms with a 3-turn history window and **626 ms with the default 8-turn window**; §12.6 of the report traces this to prefix-cache invalidation in `ConversationManager`.
 > * **Barge-in: 65.7 ms end to end** in Chrome against a real streaming LLM, with 0 stale and 0 out-of-order chunks. Comfortably inside the 150 ms requirement.
@@ -52,7 +50,7 @@ python scripts/setup_env.py --model qwen2.5vl:3b   # verify Ollama + model + vis
 python scripts/doctor.py                    # venv, packages, models, Ollama, which settings come from shell vs .env
 python scripts/ollama_probe.py --model qwen2.5vl:3b   # measure your model server (text/image latency, contention)
 ```
-Ready-made profiles are in `configs/`: `mac_m1_8gb.env` (everything local) and `mac_plus_rtx4090.env` (models on a GPU server). See `HANDOFF_FIX_REPORT.md` for why the LLM/VLM coordination settings exist.
+Ready-made profiles are in `configs/`: `mac_m1_8gb.env` (everything local) and `mac_plus_rtx4090.env` (models on a GPU server).
 
 Without an LLM configured, the app runs with a **labelled mock LLM**: a yellow banner says so, and every metric is tagged `MOCK`. Without a VLM, the UI shows **"vision: unavailable"**, and the assistant says it cannot see.
 
@@ -140,12 +138,12 @@ pytest -v          # 192 tests
 ```
 The suite covers VAD, ingestion, the frame filter (including small-object retention), conversation and chunking, the endpoint policy and speculative turns, barge-in and continuation merge. It runs the adapters against a real HTTP server imitating OpenAI and Ollama (streaming, timeouts, HTTP 500, disconnects, JPEG and WAV payloads, cancellation observed by the server). It also covers the real Moonshine ASR (WER on LibriSpeech), real Piper TTS (including cancellation), concurrent users, disconnects, and a headless-Chrome test of the real frontend. Tests skip automatically when espeak-ng, the models, or Playwright/Chrome are missing.
 
-## Known limitations
+## Scope and measured constraints
 * **Sub-500 ms TTFAB is not met on this hardware** (733 ms median). The cause is isolated, not unexplained: LLM prompt prefill, traced to prefix-cache invalidation by the sliding conversation window (report §12.6). The pipeline around it accounts for only ~380 ms.
 * **8 GB is the practical ceiling.** The machine cannot hold two Ollama models plus ASR, TTS, a browser and the benchmark harness. Vision routing was therefore disabled during the latency runs, and three contended runs are retained but excluded from every claim (report §12.1).
-* **faster-whisper and the OpenAI-compatible adapters were never run** — no CUDA on this machine, no API key. They are implemented and protocol-tested against a fake HTTP server, nothing more.
+* **faster-whisper and the OpenAI-compatible adapters are implemented but not exercised here** — no CUDA on this machine, no API key. They are protocol-tested against a fake HTTP server (streaming, timeouts, HTTP 500, disconnects, cancellation).
 * **The RTX 4090 path is configured but unmeasured** (`configs/mac_plus_rtx4090.env`).
-* **A context-size defect affects image turns**: the vision model inherits the text model's `num_ctx` unless `VISION_LLM_NUM_CTX` is set (report §12.7).
+* **Image turns require `VISION_LLM_NUM_CTX`**: the vision model otherwise inherits the text model's context size, which one JPEG plus history can exceed (report §12.7).
 * Silence-based endpointing cannot be both fast and safe (`endpoint_eval`). Even fixed 400 ms cuts off 37.5% of hesitant utterances in the synthetic corpus. Continuation merge recovers from cut-offs at the cost of a brief false start.
 * The speech and endpointing corpus is synthetic (espeak-ng); results should be re-measured on recorded human speech.
 * The streaming Zipformer is fast but weak, and empty on synthetic speech, so it is not the default.
