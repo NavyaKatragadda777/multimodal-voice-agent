@@ -1,0 +1,77 @@
+{
+  "url": "http://localhost:11434",
+  "options": {
+    "num_ctx": 2048,
+    "num_gpu": 99
+  },
+  "measured": true,
+  "client": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "models": [
+    {
+      "model": "qwen2.5vl:3b",
+      "loaded": {
+        "size_gb": 0.8,
+        "gpu_pct": 100
+      },
+      "cold_prompt_ttft_ms": 275.2,
+      "turns": [
+        {
+          "user": "Hello.",
+          "answer": "Hello! How can I assist you today?",
+          "check": null,
+          "ttft_ms": 95.7,
+          "first_phrase_ms": 209.9,
+          "tok_s": 23.8
+        },
+        {
+          "user": "What is the capital of France?",
+          "answer": "The capital of France is Paris.",
+          "check": true,
+          "ttft_ms": 274.3,
+          "first_phrase_ms": 359.4,
+          "tok_s": 22.4
+        },
+        {
+          "user": "My name is Navya and I have a red car.",
+          "answer": "Hello Navya! That's a nice car. Do you have any favorite places to visit in France?",
+          "check": null,
+          "ttft_ms": 273.7,
+          "first_phrase_ms": 425.5,
+          "tok_s": 20.6
+        },
+        {
+          "user": "What is seven plus five?",
+          "answer": "Seven plus five is twelve.",
+          "check": true,
+          "ttft_ms": 306.6,
+          "first_phrase_ms": 386.3,
+          "tok_s": 20.5
+        },
+        {
+          "user": "What is my name?",
+          "answer": "Your name is Navya.",
+          "check": true,
+          "ttft_ms": 284.4,
+          "first_phrase_ms": 364.5,
+          "tok_s": 21.2
+        },
+        {
+          "user": "What colour is my car?",
+          "answer": "Your car is red.",
+          "check": true,
+          "ttft_ms": 279.6,
+          "first_phrase_ms": 369.6,
+          "tok_s": 17.8
+        }
+      ],
+      "checks_passed": "4/4",
+      "turn_ttft_ms_median": 279.6,
+      "first_phrase_ms_median": 369.6,
+      "decode_tok_s_median": 20.9
+    }
+  ],
+  "server_version": "0.40.22"
+}

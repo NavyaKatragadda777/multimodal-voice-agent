@@ -1,0 +1,49 @@
+:root {
+  --bg: #0f1216; --panel: #171b21; --line: #262c35; --text: #e6e9ee; --muted: #8b94a3;
+  --accent: #4f8cff; --ok: #2fbf71; --warn: #f0b429; --bad: #ef5350;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 22px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 18px; margin: 0; font-weight: 600; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 20px 0 8px; font-weight: 600; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { padding: 3px 10px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); color: var(--muted); }
+.pill.on { color: #fff; background: var(--ok); border-color: var(--ok); }
+.pill.busy { color: #111; background: var(--warn); border-color: var(--warn); }
+.pill.alert { color: #fff; background: var(--bad); border-color: var(--bad); }
+.banner { margin: 12px 22px 0; padding: 10px 14px; border: 1px solid var(--warn); border-radius: 8px; color: var(--warn); background: rgba(240,180,41,.08); }
+.hidden { display: none !important; }
+main { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 22px; padding: 6px 22px 30px; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+.video-wrap { position: relative; margin-top: 16px; aspect-ratio: 4/3; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.cam-off { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; font: inherit; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.meter-label { color: var(--muted); font-size: 12px; }
+.meter { height: 8px; background: var(--panel); border-radius: 4px; overflow: hidden; margin: 4px 0 12px; border: 1px solid var(--line); }
+#level { height: 100%; width: 0; background: var(--ok); transition: width 60ms linear; }
+.text-form { display: flex; gap: 8px; }
+.text-form input { flex: 1; background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 8px 10px; font: inherit; }
+table.kv { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.kv td { padding: 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.kv td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: #fff; padding-left: 12px; }
+table.kv td:first-child { color: var(--muted); }
+.log { height: 340px; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 85%; padding: 8px 12px; border-radius: 10px; white-space: pre-wrap; }
+.msg.user { align-self: flex-end; background: #233350; }
+.msg.user.interim { opacity: .6; font-style: italic; }
+.msg.assistant { align-self: flex-start; background: #20262e; }
+.msg.assistant.cut { border-left: 3px solid var(--bad); }
+.msg.sys { align-self: center; color: var(--muted); font-size: 12px; background: none; padding: 0; }
+.visual { margin-top: 8px; color: var(--muted); font-size: 12px; }
+.hint { color: var(--muted); font-size: 12px; }
+.banner.error { border-color: var(--bad); color: #ffb4b0; background: rgba(239,83,80,.08); }
+.pill.warn { color: #111; background: var(--warn); border-color: var(--warn); }
+
+.fallback { color: var(--warn); font-weight: 600; }
+.cam-off { cursor: pointer; text-align: center; padding: 0 1em; }

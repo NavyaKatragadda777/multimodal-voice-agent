@@ -1,0 +1,16 @@
+sequence,fps,seconds,sample_fps,similarity_threshold,scene_threshold,dup_hamming,captured,processed,kept,discard_pct,avg_filter_ms,avg_ms_per_processed,scene_retention_pct,max_scene_detect_lag_s,vlm_calls_avoided_pct,reasons,sweep
+static,15,20,5.0,0.04,0.35,4,300,100,4,98.67,0.269,0.808,100.0,0.0,98.67,"{""first"": 1, ""rate_limited"": 200, ""duplicate"": 94, ""keepalive"": 3, ""similar"": 2}",
+moving,15,20,5.0,0.04,0.35,4,300,100,50,83.33,0.228,0.683,100.0,0.0,83.33,"{""first"": 1, ""rate_limited"": 200, ""similar"": 50, ""changed"": 49}",
+scene_cuts,15,20,5.0,0.04,0.35,4,300,100,10,96.67,0.245,0.735,100.0,0.0,96.67,"{""first"": 1, ""rate_limited"": 200, ""duplicate"": 50, ""scene_change"": 9, ""similar"": 40}",
+moving,15,20,2.0,0.02,0.35,4,300,38,38,87.33,0.08,0.632,100.0,0.0,87.33,"{""first"": 1, ""rate_limited"": 262, ""changed"": 37}",True
+scene_cuts,15,20,2.0,0.02,0.35,4,300,38,10,96.67,0.09,0.711,100.0,0.4,96.67,"{""first"": 1, ""rate_limited"": 262, ""duplicate"": 15, ""scene_change"": 9, ""similar"": 13}",True
+moving,15,20,2.0,0.08,0.35,4,300,38,20,93.33,0.087,0.684,100.0,0.0,93.33,"{""first"": 1, ""rate_limited"": 262, ""similar"": 18, ""changed"": 19}",True
+scene_cuts,15,20,2.0,0.08,0.35,4,300,38,10,96.67,0.083,0.655,100.0,0.4,96.67,"{""first"": 1, ""rate_limited"": 262, ""duplicate"": 15, ""scene_change"": 9, ""similar"": 13}",True
+moving,15,20,10.0,0.02,0.35,4,300,150,80,73.33,0.367,0.735,100.0,0.0,73.33,"{""first"": 1, ""rate_limited"": 150, ""similar"": 46, ""changed"": 79, ""duplicate"": 24}",True
+scene_cuts,15,20,10.0,0.02,0.35,4,300,150,10,96.67,0.352,0.703,100.0,0.0,96.67,"{""first"": 1, ""rate_limited"": 150, ""duplicate"": 66, ""scene_change"": 9, ""similar"": 74}",True
+moving,15,20,10.0,0.08,0.35,4,300,150,30,90.0,0.496,0.993,100.0,0.0,90.0,"{""first"": 1, ""rate_limited"": 150, ""similar"": 115, ""changed"": 29, ""duplicate"": 5}",True
+scene_cuts,15,20,10.0,0.08,0.35,4,300,150,10,96.67,0.41,0.82,100.0,0.0,96.67,"{""first"": 1, ""rate_limited"": 150, ""duplicate"": 66, ""scene_change"": 9, ""similar"": 74}",True
+moving,15,20,0.0,0.02,0.35,4,300,300,100,66.67,0.566,0.566,100.0,0.0,66.67,"{""first"": 1, ""similar"": 85, ""changed"": 99, ""duplicate"": 115}",True
+scene_cuts,15,20,0.0,0.02,0.35,4,300,300,10,96.67,0.669,0.669,100.0,0.0,96.67,"{""first"": 1, ""duplicate"": 156, ""scene_change"": 9, ""similar"": 134}",True
+moving,15,20,0.0,0.08,0.35,4,300,300,30,90.0,0.752,0.752,100.0,0.0,90.0,"{""first"": 1, ""similar"": 249, ""changed"": 29, ""duplicate"": 21}",True
+scene_cuts,15,20,0.0,0.08,0.35,4,300,300,10,96.67,0.639,0.639,100.0,0.0,96.67,"{""first"": 1, ""duplicate"": 156, ""scene_change"": 9, ""similar"": 134}",True

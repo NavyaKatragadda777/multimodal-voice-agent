@@ -1,0 +1,464 @@
+{
+  "summary": {
+    "measurement": "server clock; real Silero VAD on espeak-ng speech fed in real time",
+    "mode": "MOCK",
+    "providers": {
+      "asr": "mock:placeholder [MOCK]",
+      "llm": "mock:template [MOCK]",
+      "vlm": "heuristic:pixel-stats [MOCK]",
+      "tts": "mock:tone-babble [MOCK]",
+      "device": "cpu"
+    },
+    "iterations": 20,
+    "barge_in_min_speech_ms": 64,
+    "detection_ms": {
+      "n": 20,
+      "mean": 34.44,
+      "median": 34.21,
+      "p95": 36.09,
+      "min": 33.32,
+      "max": 36.88,
+      "stdev": 0.88
+    },
+    "notify_ms": {
+      "n": 20,
+      "mean": 0.06,
+      "median": 0.05,
+      "p95": 0.12,
+      "min": 0.03,
+      "max": 0.15,
+      "stdev": 0.03
+    },
+    "generation_cancel_ms": {
+      "n": 20,
+      "mean": 0.28,
+      "median": 0.26,
+      "p95": 0.4,
+      "min": 0.21,
+      "max": 0.45,
+      "stdev": 0.06
+    },
+    "server_total_ms": {
+      "n": 20,
+      "mean": 34.72,
+      "median": 34.49,
+      "p95": 36.34,
+      "min": 33.57,
+      "max": 37.13,
+      "stdev": 0.88
+    },
+    "stale_chunks_total": 0,
+    "server_total_below_150ms_pct": 100.0,
+    "note": "Browser playback-stop latency is measured in the web UI, not here.",
+    "NOTE_MOCK": "LLM/TTS are mocks; cancellation latency of a real streaming HTTP request may differ (connection teardown)."
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count": 2,
+    "ram_gb": 7.8
+  },
+  "rows": [
+    {
+      "iteration": 0,
+      "mode": "MOCK",
+      "interrupted_turn": 1,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 34.491,
+      "notify_ms": 0.118,
+      "generation_cancel_ms": 0.449,
+      "server_total_ms": 34.94,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 1,
+      "mode": "MOCK",
+      "interrupted_turn": 3,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 35.072,
+      "notify_ms": 0.064,
+      "generation_cancel_ms": 0.293,
+      "server_total_ms": 35.365,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 2,
+      "mode": "MOCK",
+      "interrupted_turn": 5,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 33.574,
+      "notify_ms": 0.055,
+      "generation_cancel_ms": 0.249,
+      "server_total_ms": 33.823,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 3,
+      "mode": "MOCK",
+      "interrupted_turn": 7,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 34.304,
+      "notify_ms": 0.049,
+      "generation_cancel_ms": 0.361,
+      "server_total_ms": 34.665,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 4,
+      "mode": "MOCK",
+      "interrupted_turn": 9,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 34.112,
+      "notify_ms": 0.072,
+      "generation_cancel_ms": 0.272,
+      "server_total_ms": 34.384,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 5,
+      "mode": "MOCK",
+      "interrupted_turn": 11,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 34.123,
+      "notify_ms": 0.055,
+      "generation_cancel_ms": 0.259,
+      "server_total_ms": 34.383,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 6,
+      "mode": "MOCK",
+      "interrupted_turn": 13,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 36.883,
+      "notify_ms": 0.054,
+      "generation_cancel_ms": 0.244,
+      "server_total_ms": 37.128,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 7,
+      "mode": "MOCK",
+      "interrupted_turn": 15,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 34.083,
+      "notify_ms": 0.048,
+      "generation_cancel_ms": 0.224,
+      "server_total_ms": 34.307,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 8,
+      "mode": "MOCK",
+      "interrupted_turn": 17,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 33.685,
+      "notify_ms": 0.034,
+      "generation_cancel_ms": 0.212,
+      "server_total_ms": 33.897,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 9,
+      "mode": "MOCK",
+      "interrupted_turn": 19,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 33.757,
+      "notify_ms": 0.066,
+      "generation_cancel_ms": 0.31,
+      "server_total_ms": 34.067,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 10,
+      "mode": "MOCK",
+      "interrupted_turn": 21,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 34.964,
+      "notify_ms": 0.049,
+      "generation_cancel_ms": 0.288,
+      "server_total_ms": 35.252,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 11,
+      "mode": "MOCK",
+      "interrupted_turn": 23,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 34.713,
+      "notify_ms": 0.054,
+      "generation_cancel_ms": 0.242,
+      "server_total_ms": 34.954,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 12,
+      "mode": "MOCK",
+      "interrupted_turn": 25,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 33.885,
+      "notify_ms": 0.151,
+      "generation_cancel_ms": 0.395,
+      "server_total_ms": 34.28,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 13,
+      "mode": "MOCK",
+      "interrupted_turn": 27,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 35.245,
+      "notify_ms": 0.051,
+      "generation_cancel_ms": 0.262,
+      "server_total_ms": 35.508,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 14,
+      "mode": "MOCK",
+      "interrupted_turn": 29,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 34.368,
+      "notify_ms": 0.041,
+      "generation_cancel_ms": 0.224,
+      "server_total_ms": 34.592,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 15,
+      "mode": "MOCK",
+      "interrupted_turn": 31,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 33.584,
+      "notify_ms": 0.051,
+      "generation_cancel_ms": 0.248,
+      "server_total_ms": 33.832,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 16,
+      "mode": "MOCK",
+      "interrupted_turn": 33,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 33.983,
+      "notify_ms": 0.047,
+      "generation_cancel_ms": 0.26,
+      "server_total_ms": 34.243,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 17,
+      "mode": "MOCK",
+      "interrupted_turn": 35,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 36.053,
+      "notify_ms": 0.048,
+      "generation_cancel_ms": 0.242,
+      "server_total_ms": 36.296,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 18,
+      "mode": "MOCK",
+      "interrupted_turn": 37,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 33.324,
+      "notify_ms": 0.06,
+      "generation_cancel_ms": 0.25,
+      "server_total_ms": 33.574,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 19,
+      "mode": "MOCK",
+      "interrupted_turn": 39,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "detection_ms": 34.567,
+      "notify_ms": 0.054,
+      "generation_cancel_ms": 0.254,
+      "server_total_ms": 34.821,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "mock:tone-babble [MOCK]",
+        "device": "cpu"
+      }
+    }
+  ]
+}

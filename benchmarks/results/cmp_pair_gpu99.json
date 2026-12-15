@@ -1,0 +1,139 @@
+{
+  "url": "http://localhost:11434",
+  "options": {
+    "num_ctx": 2048,
+    "num_gpu": 99
+  },
+  "measured": true,
+  "client": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "models": [
+    {
+      "model": "llama3.2:1b",
+      "loaded": {
+        "size_gb": 1.45,
+        "gpu_pct": 100
+      },
+      "cold_prompt_ttft_ms": 100.0,
+      "turns": [
+        {
+          "user": "Hello.",
+          "answer": "Hello, how can I help you today?",
+          "check": null,
+          "ttft_ms": 47.2,
+          "first_phrase_ms": 125.3,
+          "tok_s": 34.5
+        },
+        {
+          "user": "What is the capital of France?",
+          "answer": "The capital of France is Paris.",
+          "check": true,
+          "ttft_ms": 100.4,
+          "first_phrase_ms": 151.7,
+          "tok_s": 30.5
+        },
+        {
+          "user": "My name is Navya and I have a red car.",
+          "answer": "Hello Navya, I'm here to help. What's your favorite thing about your red car?",
+          "check": null,
+          "ttft_ms": 97.6,
+          "first_phrase_ms": 202.1,
+          "tok_s": 37.5
+        },
+        {
+          "user": "What is seven plus five?",
+          "answer": "Seven plus five is twelve.",
+          "check": true,
+          "ttft_ms": 102.8,
+          "first_phrase_ms": 155.5,
+          "tok_s": 32.1
+        },
+        {
+          "user": "What is my name?",
+          "answer": "Your name is Navya.",
+          "check": true,
+          "ttft_ms": 100.4,
+          "first_phrase_ms": 157.0,
+          "tok_s": 30.3
+        },
+        {
+          "user": "What colour is my car?",
+          "answer": "Your car is red.",
+          "check": true,
+          "ttft_ms": 99.2,
+          "first_phrase_ms": 156.0,
+          "tok_s": 26.4
+        }
+      ],
+      "checks_passed": "4/4",
+      "turn_ttft_ms_median": 100.4,
+      "first_phrase_ms_median": 156.0,
+      "decode_tok_s_median": 31.3
+    },
+    {
+      "model": "qwen2.5vl:3b",
+      "loaded": {
+        "size_gb": 0.8,
+        "gpu_pct": 100
+      },
+      "cold_prompt_ttft_ms": 280.7,
+      "turns": [
+        {
+          "user": "Hello.",
+          "answer": "Hello! How can I assist you today?",
+          "check": null,
+          "ttft_ms": 92.3,
+          "first_phrase_ms": 209.0,
+          "tok_s": 23.3
+        },
+        {
+          "user": "What is the capital of France?",
+          "answer": "The capital of France is Paris.",
+          "check": true,
+          "ttft_ms": 276.2,
+          "first_phrase_ms": 359.6,
+          "tok_s": 20.8
+        },
+        {
+          "user": "My name is Navya and I have a red car.",
+          "answer": "Navya, you have a red car.",
+          "check": null,
+          "ttft_ms": 273.1,
+          "first_phrase_ms": 475.1,
+          "tok_s": 22.4
+        },
+        {
+          "user": "What is seven plus five?",
+          "answer": "Seven plus five is twelve.",
+          "check": true,
+          "ttft_ms": 282.8,
+          "first_phrase_ms": 361.3,
+          "tok_s": 21.6
+        },
+        {
+          "user": "What is my name?",
+          "answer": "Your name is Navya.",
+          "check": true,
+          "ttft_ms": 285.3,
+          "first_phrase_ms": 364.8,
+          "tok_s": 21.9
+        },
+        {
+          "user": "What colour is my car?",
+          "answer": "Your car is red.",
+          "check": true,
+          "ttft_ms": 274.1,
+          "first_phrase_ms": 365.2,
+          "tok_s": 19.7
+        }
+      ],
+      "checks_passed": "4/4",
+      "turn_ttft_ms_median": 276.2,
+      "first_phrase_ms_median": 364.8,
+      "decode_tok_s_median": 21.75
+    }
+  ],
+  "server_version": "0.40.22"
+}

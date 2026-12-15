@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real-Time Multimodal Voice Agent</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Multimodal Voice Agent</h1>
+    <div class="pills">
+      <span id="conn" class="pill off">disconnected</span>
+      <span id="speech" class="pill off">idle</span>
+      <span id="assistant" class="pill off">assistant idle</span>
+      <span id="interrupt" class="pill off">no interruption</span>
+      <span id="vision" class="pill off">vision: –</span>
+    </div>
+  </header>
+
+  <div id="mockBanner" class="banner hidden">
+    Some components are running in <b>mock mode</b>. Their output is placeholder text and
+    their timings are simulated, not real model performance.
+  </div>
+
+  <div id="errorBanner" class="banner error hidden"></div>
+
+  <main>
+    <section class="left">
+      <div class="video-wrap">
+        <video id="preview" autoplay muted playsinline></video>
+        <div id="camOff" class="cam-off">camera off</div>
+      </div>
+      <div class="controls">
+        <button id="startBtn" class="primary">Start session</button>
+        <button id="stopBtn" disabled>Stop session</button>
+        <button id="hushBtn" disabled title="Interrupt the assistant">Interrupt</button>
+        <button id="resetBtn" disabled>Clear history</button>
+      </div>
+      <label class="meter-label">Mic level <span id="vadProb"></span></label>
+      <div class="meter"><div id="level"></div></div>
+      <form id="textForm" class="text-form">
+        <input id="textInput" placeholder="Or type a message (uses vision + LLM + TTS)" disabled />
+        <button id="sendBtn" disabled>Send</button>
+      </form>
+
+      <h2>Components</h2>
+      <table id="providers" class="kv"><tbody><tr><td colspan="2">connect to see providers</td></tr></tbody></table>
+
+      <h2>Video filtering</h2>
+      <table class="kv"><tbody>
+        <tr><td>Frames sent</td><td id="vSent">0</td></tr>
+        <tr><td>Captured by server</td><td id="vCap">0</td></tr>
+        <tr><td>Kept for VLM buffer</td><td id="vKept">0</td></tr>
+        <tr><td>Discarded</td><td id="vDisc">0%</td></tr>
+        <tr><td>Avg filter time</td><td id="vMs">–</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="right">
+      <h2>Conversation</h2>
+      <div id="log" class="log"></div>
+      <div id="visual" class="visual">Visual context: –</div>
+      <div id="visualAnswer" class="visual"></div>
+      <div id="turnProviders" class="visual"></div>
+
+      <h2>Latency (this session)</h2>
+      <table class="kv metrics"><tbody>
+        <tr><td><b>End-to-end TTFAB</b> (last voiced sample captured → playback start, browser clock)</td><td id="mE2E">–</td></tr>
+        <tr><td>Server: last voiced audio → first audio byte sent</td><td id="mTtfabV">–</td></tr>
+        <tr><td>Server: endpoint decision → first audio byte (endpoint wait excluded)</td><td id="mTtfab">–</td></tr>
+        <tr><td>Endpoint wait used / speculative turn</td><td id="mEndpoint">–</td></tr>
+        <tr><td>Breakdown: ASR / LLM first token / TTS first byte</td><td id="mBreak">–</td></tr>
+        <tr><td>E2E TTFAB mean / median / p95 (n)</td><td id="mStats">–</td></tr>
+        <tr><td><b>End-to-end interruption</b> (speech onset captured → playback stopped)</td><td id="mIntE2E">–</td></tr>
+        <tr><td>Interruption (server): detect / cancel tasks / server total</td><td id="mInt">–</td></tr>
+        <tr><td>Browser playback stop after interrupt message</td><td id="mStop">–</td></tr>
+        <tr><td>WebSocket RTT / device latency estimates (not included in E2E)</td><td id="mRtt">–</td></tr>
+        <tr><td>Audio chunks played / dropped stale / out of order</td><td id="mChunks">0 / 0 / 0</td></tr>
+        <tr><td>Speculative turns released / discarded · merged continuations</td><td id="mSpec">0 / 0 · 0</td></tr>
+      </tbody></table>
+      <p class="hint">Use headphones or keep browser echo cancellation on; otherwise the assistant's own voice can trigger barge-in.</p>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
