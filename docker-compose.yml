@@ -1,0 +1,65 @@
+services:
+  # CPU: Moonshine ASR + Piper TTS locally; LLM/VLM from .env (hosted API or the ollama profile)
+  agent:
+    build: .
+    image: multimodal-voice-agent:cpu
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+
+  # Local LLM + VLM server:  docker compose --profile local-llm up
+  #   docker compose exec ollama ollama pull llama3.2:3b
+  #   docker compose exec ollama ollama pull qwen2.5vl:3b
+  # then set LLM_BASE_URL=http://ollama:11434  VLM_BASE_URL=http://ollama:11434
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-llm", "gpu"]
+    ports: ["11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  # Full local GPU stack (RTX 4090):  docker compose --profile gpu up --build
+  agent-gpu:
+    profiles: ["gpu"]
+    build:
+      context: .
+      args:
+        BASE: nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
+        GPU: "1"
+    image: multimodal-voice-agent:gpu
+    ports: ["8000:8000"]
+    depends_on: [ollama]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DEVICE: cuda
+      ASR_PROVIDER: faster_whisper
+      ASR_MODEL: small.en
+      LLM_PROVIDER: ollama
+      LLM_BASE_URL: http://ollama:11434
+      LLM_MODEL: llama3.1:8b
+      VLM_PROVIDER: ollama
+      VLM_BASE_URL: http://ollama:11434
+      VLM_MODEL: qwen2.5vl:7b
+      HF_HOME: /models/hf
+    volumes: ["hf:/models/hf"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  ollama:
+  hf:

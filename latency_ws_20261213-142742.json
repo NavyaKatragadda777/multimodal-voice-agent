@@ -1,0 +1,362 @@
+{
+  "summary": {
+    "measurement": "real WebSocket, real-time audio; client clock for client_* fields",
+    "mode": "MOCK",
+    "providers": {
+      "asr": "mock:placeholder [MOCK]",
+      "llm": "mock:template [MOCK]",
+      "vlm": "heuristic:pixel-stats [MOCK]",
+      "tts": "espeak:espeak-ng/en-us [LOCAL]",
+      "device": "cpu"
+    },
+    "iterations": 10,
+    "client_e2e_from_last_voice_ms": {
+      "n": 10,
+      "mean": 621.02,
+      "median": 612.46,
+      "p95": 660.78,
+      "min": 594.0,
+      "max": 661.09,
+      "stdev": 29.35
+    },
+    "client_from_vad_event_ms": {
+      "n": 10,
+      "mean": 202.82,
+      "median": 202.11,
+      "p95": 206.09,
+      "min": 200.61,
+      "max": 207.84,
+      "stdev": 2.11
+    },
+    "ttfab_ms": {
+      "n": 10,
+      "mean": 201.4,
+      "median": 200.61,
+      "p95": 205.18,
+      "min": 199.3,
+      "max": 206.59,
+      "stdev": 2.2
+    },
+    "ttfab_from_last_voice_ms": {
+      "n": 10,
+      "mean": 592.9,
+      "median": 592.2,
+      "p95": 596.23,
+      "min": 590.13,
+      "max": 597.36,
+      "stdev": 2.11
+    },
+    "asr_ms": {
+      "n": 10,
+      "mean": 40.88,
+      "median": 40.71,
+      "p95": 41.45,
+      "min": 40.47,
+      "max": 41.49,
+      "stdev": 0.36
+    },
+    "vision_wait_ms": {
+      "n": 10,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.01,
+      "min": 0.0,
+      "max": 0.02,
+      "stdev": 0.01
+    },
+    "llm_ttft_ms": {
+      "n": 10,
+      "mean": 120.76,
+      "median": 120.6,
+      "p95": 121.8,
+      "min": 120.04,
+      "max": 122.07,
+      "stdev": 0.64
+    },
+    "first_phrase_ms": {
+      "n": 10,
+      "mean": 193.95,
+      "median": 193.52,
+      "p95": 196.54,
+      "min": 192.24,
+      "max": 198.14,
+      "stdev": 1.6
+    },
+    "tts_first_byte_ms": {
+      "n": 10,
+      "mean": 7.26,
+      "median": 7.0,
+      "p95": 8.69,
+      "min": 6.44,
+      "max": 9.05,
+      "stdev": 0.82
+    },
+    "remote_ms": {
+      "n": 10,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+    },
+    "local_ms": {
+      "n": 10,
+      "mean": 201.4,
+      "median": 200.61,
+      "p95": 205.18,
+      "min": 199.3,
+      "max": 206.59,
+      "stdev": 2.2
+    },
+    "total_ms": {
+      "n": 10,
+      "mean": 763.25,
+      "median": 762.48,
+      "p95": 771.84,
+      "min": 753.03,
+      "max": 772.92,
+      "stdev": 6.66
+    },
+    "WARNING": "MOCK components in use: NOT real model performance."
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count": 2,
+    "ram_gb": 7.8
+  },
+  "rows": [
+    {
+      "iteration": 0,
+      "mode": "MOCK",
+      "client_e2e_from_last_voice_ms": 593.9953639999658,
+      "client_from_vad_event_ms": 202.09904000012102,
+      "ttfab_ms": 200.52,
+      "ttfab_from_last_voice_ms": 591.86,
+      "asr_ms": 40.7,
+      "vision_wait_ms": 0.02,
+      "llm_ttft_ms": 120.29,
+      "first_phrase_ms": 193.51,
+      "tts_first_byte_ms": 6.76,
+      "remote_ms": 0.0,
+      "local_ms": 200.52,
+      "total_ms": 759.92,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "espeak:espeak-ng/en-us [LOCAL]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 1,
+      "mode": "MOCK",
+      "client_e2e_from_last_voice_ms": 625.1571660000081,
+      "client_from_vad_event_ms": 200.70714799999223,
+      "ttfab_ms": 199.65,
+      "ttfab_from_last_voice_ms": 590.85,
+      "asr_ms": 40.71,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 120.79,
+      "first_phrase_ms": 193.02,
+      "tts_first_byte_ms": 6.44,
+      "remote_ms": 0.0,
+      "local_ms": 199.65,
+      "total_ms": 765.04,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "espeak:espeak-ng/en-us [LOCAL]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 2,
+      "mode": "MOCK",
+      "client_e2e_from_last_voice_ms": 595.8307589999094,
+      "client_from_vad_event_ms": 203.951644999961,
+      "ttfab_ms": 200.82,
+      "ttfab_from_last_voice_ms": 592.11,
+      "asr_ms": 40.83,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 120.22,
+      "first_phrase_ms": 193.53,
+      "tts_first_byte_ms": 7.11,
+      "remote_ms": 0.0,
+      "local_ms": 200.82,
+      "total_ms": 757.36,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "espeak:espeak-ng/en-us [LOCAL]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 3,
+      "mode": "MOCK",
+      "client_e2e_from_last_voice_ms": 660.4082039998502,
+      "client_from_vad_event_ms": 201.72252499992283,
+      "ttfab_ms": 200.34,
+      "ttfab_from_last_voice_ms": 593.29,
+      "asr_ms": 40.61,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 121.05,
+      "first_phrase_ms": 193.53,
+      "tts_first_byte_ms": 6.64,
+      "remote_ms": 0.0,
+      "local_ms": 200.34,
+      "total_ms": 758.78,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "espeak:espeak-ng/en-us [LOCAL]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 4,
+      "mode": "MOCK",
+      "client_e2e_from_last_voice_ms": 656.9904409998344,
+      "client_from_vad_event_ms": 200.6050789998426,
+      "ttfab_ms": 199.3,
+      "ttfab_from_last_voice_ms": 590.13,
+      "asr_ms": 40.47,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 120.28,
+      "first_phrase_ms": 192.24,
+      "tts_first_byte_ms": 6.89,
+      "remote_ms": 0.0,
+      "local_ms": 199.3,
+      "total_ms": 769.24,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "espeak:espeak-ng/en-us [LOCAL]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 5,
+      "mode": "MOCK",
+      "client_e2e_from_last_voice_ms": 599.7627090000606,
+      "client_from_vad_event_ms": 207.8367280000748,
+      "ttfab_ms": 206.59,
+      "ttfab_from_last_voice_ms": 597.36,
+      "asr_ms": 40.68,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 121.47,
+      "first_phrase_ms": 198.14,
+      "tts_first_byte_ms": 8.26,
+      "remote_ms": 0.0,
+      "local_ms": 206.59,
+      "total_ms": 770.51,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "espeak:espeak-ng/en-us [LOCAL]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 6,
+      "mode": "MOCK",
+      "client_e2e_from_last_voice_ms": 628.1982269999844,
+      "client_from_vad_event_ms": 203.61082099998384,
+      "ttfab_ms": 203.45,
+      "ttfab_from_last_voice_ms": 594.84,
+      "asr_ms": 41.24,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 122.07,
+      "first_phrase_ms": 194.19,
+      "tts_first_byte_ms": 9.05,
+      "remote_ms": 0.0,
+      "local_ms": 203.45,
+      "total_ms": 758.16,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "espeak:espeak-ng/en-us [LOCAL]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 7,
+      "mode": "MOCK",
+      "client_e2e_from_last_voice_ms": 661.0875670000951,
+      "client_from_vad_event_ms": 203.59486800020932,
+      "ttfab_ms": 202.36,
+      "ttfab_from_last_voice_ms": 594.14,
+      "asr_ms": 41.39,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 120.41,
+      "first_phrase_ms": 194.59,
+      "tts_first_byte_ms": 7.52,
+      "remote_ms": 0.0,
+      "local_ms": 202.36,
+      "total_ms": 772.92,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "espeak:espeak-ng/en-us [LOCAL]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 8,
+      "mode": "MOCK",
+      "client_e2e_from_last_voice_ms": 594.5833060000041,
+      "client_from_vad_event_ms": 201.91614899999877,
+      "ttfab_ms": 200.28,
+      "ttfab_from_last_voice_ms": 592.23,
+      "asr_ms": 40.71,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 120.94,
+      "first_phrase_ms": 193.38,
+      "tts_first_byte_ms": 6.71,
+      "remote_ms": 0.0,
+      "local_ms": 200.28,
+      "total_ms": 753.03,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "espeak:espeak-ng/en-us [LOCAL]",
+        "device": "cpu"
+      }
+    },
+    {
+      "iteration": 9,
+      "mode": "MOCK",
+      "client_e2e_from_last_voice_ms": 594.2144540001664,
+      "client_from_vad_event_ms": 202.12365700012924,
+      "ttfab_ms": 200.69,
+      "ttfab_from_last_voice_ms": 592.18,
+      "asr_ms": 41.49,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 120.04,
+      "first_phrase_ms": 193.33,
+      "tts_first_byte_ms": 7.18,
+      "remote_ms": 0.0,
+      "local_ms": 200.69,
+      "total_ms": 767.51,
+      "providers": {
+        "asr": "mock:placeholder [MOCK]",
+        "llm": "mock:template [MOCK]",
+        "vlm": "heuristic:pixel-stats [MOCK]",
+        "tts": "espeak:espeak-ng/en-us [LOCAL]",
+        "device": "cpu"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+iteration,worker,success,ttfab_from_last_voice_ms,ttfab_ms,endpoint_ms,first_phrase_ms,asr_ms,vision_wait_ms,llm_ttft_ms,tts_first_byte_ms,remote_ms,local_ms,total_ms,speculative,utterance_s,chunks_sent,providers,class,error
+0,0,True,19518.09,19100.92,400.0,18985.0,105.99,0.0,18681.71,115.13,0.0,19100.92,19901.58,False,2.85,131,"{""asr"": ""sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]"", ""llm"": ""ollama:qwen2.5vl:3b [LOCAL]"", ""tts"": ""sherpa_piper:en_US-amy-low/cpu [LOCAL]""}",REAL,
+1,0,True,29549.31,29122.89,400.0,27148.29,65.49,0.0,26696.34,1969.67,0.0,29122.89,30009.96,False,2.91,149,"{""asr"": ""sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]"", ""llm"": ""ollama:qwen2.5vl:3b [LOCAL]"", ""tts"": ""sherpa_piper:en_US-amy-low/cpu [LOCAL]""}",REAL,
+2,0,True,8060.78,7641.41,400.0,7508.75,987.0,0.0,6353.98,132.16,0.0,7641.41,8932.02,False,3.36,213,"{""asr"": ""sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]"", ""llm"": ""ollama:llama3.2:1b [LOCAL]"", ""tts"": ""sherpa_piper:en_US-amy-low/cpu [LOCAL]""}",REAL,
+3,0,False,,,,,,,,,,,,,,,,FAILED,no turn_end within 60 s
+4,0,True,8787.19,8335.04,400.0,7695.4,842.11,0.0,6724.67,639.36,0.0,8335.04,8969.48,False,3.3,242,"{""asr"": ""sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]"", ""llm"": ""ollama:llama3.2:1b [LOCAL]"", ""tts"": ""sherpa_piper:en_US-amy-low/cpu [LOCAL]""}",REAL,
+5,0,False,,,,,,,,,,,,,,,,FAILED,no turn_end within 60 s
+6,0,False,,,,,,,,,,,,,,,,FAILED,no turn_end within 60 s
+7,0,True,7980.08,7549.38,400.0,6887.85,470.7,0.0,6299.97,661.25,0.0,7549.38,8189.54,False,3.42,270,"{""asr"": ""sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]"", ""llm"": ""ollama:llama3.2:1b [LOCAL]"", ""tts"": ""sherpa_piper:en_US-amy-low/cpu [LOCAL]""}",REAL,
+8,0,False,,,,,,,,,,,,,,,,FAILED,no turn_end within 60 s
+9,0,True,6920.82,6494.5,400.0,6326.05,99.85,0.0,6078.14,168.15,0.0,6494.5,9555.46,False,3.23,263,"{""asr"": ""sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]"", ""llm"": ""ollama:llama3.2:1b [LOCAL]"", ""tts"": ""sherpa_piper:en_US-amy-low/cpu [LOCAL]""}",REAL,
+10,0,False,,,,,,,,,,,,,,,,FAILED,no turn_end within 60 s
+11,0,True,20621.43,20205.05,400.0,19875.88,122.15,0.0,19573.71,328.07,0.0,20205.05,24554.96,False,2.88,215,"{""asr"": ""sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]"", ""llm"": ""ollama:qwen2.5vl:3b [LOCAL]"", ""tts"": ""sherpa_piper:en_US-amy-low/cpu [LOCAL]""}",REAL,
+12,0,True,12189.46,11750.7,400.0,11550.23,25.58,0.0,11265.51,199.98,0.0,11750.7,14813.59,False,3.39,198,"{""asr"": ""sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]"", ""llm"": ""ollama:llama3.2:1b [LOCAL]"", ""tts"": ""sherpa_piper:en_US-amy-low/cpu [LOCAL]""}",REAL,
+13,0,False,,,,,,,,,,,,,,,,FAILED,no turn_end within 60 s
+14,0,True,8454.71,8015.74,400.0,7884.67,102.87,0.0,7658.93,130.79,0.0,8015.74,9647.59,False,3.26,409,"{""asr"": ""sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]"", ""llm"": ""ollama:llama3.2:1b [LOCAL]"", ""tts"": ""sherpa_piper:en_US-amy-low/cpu [LOCAL]""}",REAL,
+15,0,False,,,,,,,,,,,,,,,,FAILED,no turn_end within 60 s
+16,0,False,,,,,,,,,,,,,,,,FAILED,no turn_end within 60 s
+17,0,True,7114.22,6692.63,400.0,6566.25,11.04,0.0,6431.92,126.13,0.0,6692.63,8616.32,False,3.36,429,"{""asr"": ""sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]"", ""llm"": ""ollama:llama3.2:1b [LOCAL]"", ""tts"": ""sherpa_piper:en_US-amy-low/cpu [LOCAL]""}",REAL,
+18,0,False,,,,,,,,,,,,,,,,FAILED,no turn_end within 60 s
+19,0,True,13260.8,12839.16,400.0,12572.32,277.32,0.0,12034.6,266.43,0.0,12839.16,17666.28,False,3.26,560,"{""asr"": ""sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]"", ""llm"": ""ollama:llama3.2:1b [LOCAL]"", ""tts"": ""sherpa_piper:en_US-amy-low/cpu [LOCAL]""}",REAL,

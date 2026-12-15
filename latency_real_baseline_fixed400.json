@@ -1,0 +1,471 @@
+{
+  "summary": {
+    "generated": "2026-12-15 14:00:43 IST",
+    "measurement": "in-process, real-time audio feed, server clock. ttfab_from_last_voice_ms = end of last voiced 32 ms VAD window -> first audio byte handed to the socket (includes endpoint wait, ASR, LLM, TTS; excludes network and playback)",
+    "providers_configured": {
+      "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+      "llm": "ollama:llama3.2:1b [LOCAL]",
+      "vlm": null,
+      "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]",
+      "device": "cpu"
+    },
+    "concurrency": 1,
+    "realtime_feed": true,
+    "speculative_turns": false,
+    "endpoint_mode": "fixed",
+    "endpoint_base_ms": 400,
+    "speculative_pause_ms": 160,
+    "iterations": 20,
+    "successful": 11,
+    "classes": [
+      "REAL"
+    ],
+    "ttfab_from_last_voice_ms": {
+      "n": 11,
+      "mean": 12950.63,
+      "median": 8787.19,
+      "p95": 25085.37,
+      "min": 6920.82,
+      "max": 29549.31,
+      "stdev": 7312.67
+    },
+    "ttfab_ms": {
+      "n": 11,
+      "mean": 12522.49,
+      "median": 8335.04,
+      "p95": 24663.97,
+      "min": 6494.5,
+      "max": 29122.89,
+      "stdev": 7316.37
+    },
+    "endpoint_ms": {
+      "n": 11,
+      "mean": 400.0,
+      "median": 400.0,
+      "p95": 400.0,
+      "min": 400.0,
+      "max": 400.0,
+      "stdev": 0.0
+    },
+    "first_phrase_ms": {
+      "n": 11,
+      "mean": 12090.97,
+      "median": 7884.67,
+      "p95": 23512.08,
+      "min": 6326.05,
+      "max": 27148.29,
+      "stdev": 6958.59
+    },
+    "asr_ms": {
+      "n": 11,
+      "mean": 282.74,
+      "median": 105.99,
+      "p95": 914.56,
+      "min": 11.04,
+      "max": 987.0,
+      "stdev": 339.74
+    },
+    "vision_wait_ms": {
+      "n": 11,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+    },
+    "llm_ttft_ms": {
+      "n": 11,
+      "mean": 11618.13,
+      "median": 7658.93,
+      "p95": 23135.03,
+      "min": 6078.14,
+      "max": 26696.34,
+      "stdev": 7028.79
+    },
+    "tts_first_byte_ms": {
+      "n": 11,
+      "mean": 430.65,
+      "median": 199.98,
+      "p95": 1315.46,
+      "min": 115.13,
+      "max": 1969.67,
+      "stdev": 547.38
+    },
+    "remote_ms": {
+      "n": 11,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+    },
+    "local_ms": {
+      "n": 11,
+      "mean": 12522.49,
+      "median": 8335.04,
+      "p95": 24663.97,
+      "min": 6494.5,
+      "max": 29122.89,
+      "stdev": 7316.37
+    },
+    "total_ms": {
+      "n": 11,
+      "mean": 14623.34,
+      "median": 9647.59,
+      "p95": 27282.46,
+      "min": 8189.54,
+      "max": 30009.96,
+      "stdev": 7515.43
+    },
+    "pct_below_500ms_from_last_voice": 0.0
+  },
+  "environment": {
+    "python": "3.11.1",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "processor": "arm",
+    "cpu_count": 8,
+    "ram_gb": 8.0
+  },
+  "rows": [
+    {
+      "iteration": 0,
+      "worker": 0,
+      "success": true,
+      "ttfab_from_last_voice_ms": 19518.09,
+      "ttfab_ms": 19100.92,
+      "endpoint_ms": 400.0,
+      "first_phrase_ms": 18985.0,
+      "asr_ms": 105.99,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 18681.71,
+      "tts_first_byte_ms": 115.13,
+      "remote_ms": 0.0,
+      "local_ms": 19100.92,
+      "total_ms": 19901.58,
+      "speculative": false,
+      "utterance_s": 2.85,
+      "chunks_sent": 131,
+      "providers": {
+        "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+        "llm": "ollama:qwen2.5vl:3b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 1,
+      "worker": 0,
+      "success": true,
+      "ttfab_from_last_voice_ms": 29549.31,
+      "ttfab_ms": 29122.89,
+      "endpoint_ms": 400.0,
+      "first_phrase_ms": 27148.29,
+      "asr_ms": 65.49,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 26696.34,
+      "tts_first_byte_ms": 1969.67,
+      "remote_ms": 0.0,
+      "local_ms": 29122.89,
+      "total_ms": 30009.96,
+      "speculative": false,
+      "utterance_s": 2.91,
+      "chunks_sent": 149,
+      "providers": {
+        "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+        "llm": "ollama:qwen2.5vl:3b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 2,
+      "worker": 0,
+      "success": true,
+      "ttfab_from_last_voice_ms": 8060.78,
+      "ttfab_ms": 7641.41,
+      "endpoint_ms": 400.0,
+      "first_phrase_ms": 7508.75,
+      "asr_ms": 987.0,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 6353.98,
+      "tts_first_byte_ms": 132.16,
+      "remote_ms": 0.0,
+      "local_ms": 7641.41,
+      "total_ms": 8932.02,
+      "speculative": false,
+      "utterance_s": 3.36,
+      "chunks_sent": 213,
+      "providers": {
+        "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 3,
+      "worker": 0,
+      "success": false,
+      "error": "no turn_end within 60 s",
+      "class": "FAILED"
+    },
+    {
+      "iteration": 4,
+      "worker": 0,
+      "success": true,
+      "ttfab_from_last_voice_ms": 8787.19,
+      "ttfab_ms": 8335.04,
+      "endpoint_ms": 400.0,
+      "first_phrase_ms": 7695.4,
+      "asr_ms": 842.11,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 6724.67,
+      "tts_first_byte_ms": 639.36,
+      "remote_ms": 0.0,
+      "local_ms": 8335.04,
+      "total_ms": 8969.48,
+      "speculative": false,
+      "utterance_s": 3.3,
+      "chunks_sent": 242,
+      "providers": {
+        "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 5,
+      "worker": 0,
+      "success": false,
+      "error": "no turn_end within 60 s",
+      "class": "FAILED"
+    },
+    {
+      "iteration": 6,
+      "worker": 0,
+      "success": false,
+      "error": "no turn_end within 60 s",
+      "class": "FAILED"
+    },
+    {
+      "iteration": 7,
+      "worker": 0,
+      "success": true,
+      "ttfab_from_last_voice_ms": 7980.08,
+      "ttfab_ms": 7549.38,
+      "endpoint_ms": 400.0,
+      "first_phrase_ms": 6887.85,
+      "asr_ms": 470.7,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 6299.97,
+      "tts_first_byte_ms": 661.25,
+      "remote_ms": 0.0,
+      "local_ms": 7549.38,
+      "total_ms": 8189.54,
+      "speculative": false,
+      "utterance_s": 3.42,
+      "chunks_sent": 270,
+      "providers": {
+        "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 8,
+      "worker": 0,
+      "success": false,
+      "error": "no turn_end within 60 s",
+      "class": "FAILED"
+    },
+    {
+      "iteration": 9,
+      "worker": 0,
+      "success": true,
+      "ttfab_from_last_voice_ms": 6920.82,
+      "ttfab_ms": 6494.5,
+      "endpoint_ms": 400.0,
+      "first_phrase_ms": 6326.05,
+      "asr_ms": 99.85,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 6078.14,
+      "tts_first_byte_ms": 168.15,
+      "remote_ms": 0.0,
+      "local_ms": 6494.5,
+      "total_ms": 9555.46,
+      "speculative": false,
+      "utterance_s": 3.23,
+      "chunks_sent": 263,
+      "providers": {
+        "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 10,
+      "worker": 0,
+      "success": false,
+      "error": "no turn_end within 60 s",
+      "class": "FAILED"
+    },
+    {
+      "iteration": 11,
+      "worker": 0,
+      "success": true,
+      "ttfab_from_last_voice_ms": 20621.43,
+      "ttfab_ms": 20205.05,
+      "endpoint_ms": 400.0,
+      "first_phrase_ms": 19875.88,
+      "asr_ms": 122.15,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 19573.71,
+      "tts_first_byte_ms": 328.07,
+      "remote_ms": 0.0,
+      "local_ms": 20205.05,
+      "total_ms": 24554.96,
+      "speculative": false,
+      "utterance_s": 2.88,
+      "chunks_sent": 215,
+      "providers": {
+        "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+        "llm": "ollama:qwen2.5vl:3b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 12,
+      "worker": 0,
+      "success": true,
+      "ttfab_from_last_voice_ms": 12189.46,
+      "ttfab_ms": 11750.7,
+      "endpoint_ms": 400.0,
+      "first_phrase_ms": 11550.23,
+      "asr_ms": 25.58,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 11265.51,
+      "tts_first_byte_ms": 199.98,
+      "remote_ms": 0.0,
+      "local_ms": 11750.7,
+      "total_ms": 14813.59,
+      "speculative": false,
+      "utterance_s": 3.39,
+      "chunks_sent": 198,
+      "providers": {
+        "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 13,
+      "worker": 0,
+      "success": false,
+      "error": "no turn_end within 60 s",
+      "class": "FAILED"
+    },
+    {
+      "iteration": 14,
+      "worker": 0,
+      "success": true,
+      "ttfab_from_last_voice_ms": 8454.71,
+      "ttfab_ms": 8015.74,
+      "endpoint_ms": 400.0,
+      "first_phrase_ms": 7884.67,
+      "asr_ms": 102.87,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 7658.93,
+      "tts_first_byte_ms": 130.79,
+      "remote_ms": 0.0,
+      "local_ms": 8015.74,
+      "total_ms": 9647.59,
+      "speculative": false,
+      "utterance_s": 3.26,
+      "chunks_sent": 409,
+      "providers": {
+        "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 15,
+      "worker": 0,
+      "success": false,
+      "error": "no turn_end within 60 s",
+      "class": "FAILED"
+    },
+    {
+      "iteration": 16,
+      "worker": 0,
+      "success": false,
+      "error": "no turn_end within 60 s",
+      "class": "FAILED"
+    },
+    {
+      "iteration": 17,
+      "worker": 0,
+      "success": true,
+      "ttfab_from_last_voice_ms": 7114.22,
+      "ttfab_ms": 6692.63,
+      "endpoint_ms": 400.0,
+      "first_phrase_ms": 6566.25,
+      "asr_ms": 11.04,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 6431.92,
+      "tts_first_byte_ms": 126.13,
+      "remote_ms": 0.0,
+      "local_ms": 6692.63,
+      "total_ms": 8616.32,
+      "speculative": false,
+      "utterance_s": 3.36,
+      "chunks_sent": 429,
+      "providers": {
+        "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 18,
+      "worker": 0,
+      "success": false,
+      "error": "no turn_end within 60 s",
+      "class": "FAILED"
+    },
+    {
+      "iteration": 19,
+      "worker": 0,
+      "success": true,
+      "ttfab_from_last_voice_ms": 13260.8,
+      "ttfab_ms": 12839.16,
+      "endpoint_ms": 400.0,
+      "first_phrase_ms": 12572.32,
+      "asr_ms": 277.32,
+      "vision_wait_ms": 0.0,
+      "llm_ttft_ms": 12034.6,
+      "tts_first_byte_ms": 266.43,
+      "remote_ms": 0.0,
+      "local_ms": 12839.16,
+      "total_ms": 17666.28,
+      "speculative": false,
+      "utterance_s": 3.26,
+      "chunks_sent": 560,
+      "providers": {
+        "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    }
+  ]
+}

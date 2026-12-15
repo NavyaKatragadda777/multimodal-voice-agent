@@ -1,0 +1,455 @@
+{
+  "summary": {
+    "generated": "2026-12-15 14:43:53 IST",
+    "measurement": "server clock; real Silero VAD on espeak-ng speech fed in real time",
+    "providers_configured": {
+      "asr": "sherpa_moonshine:sherpa-onnx-moonshine-tiny-en-int8/cpu [LOCAL]",
+      "llm": "ollama:llama3.2:1b [LOCAL]",
+      "vlm": null,
+      "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]",
+      "device": "cpu"
+    },
+    "classes": [
+      "REAL"
+    ],
+    "iterations": 20,
+    "successful": 19,
+    "barge_in_min_speech_ms": 64,
+    "detection_ms": {
+      "n": 19,
+      "mean": 65.75,
+      "median": 65.3,
+      "p95": 68.84,
+      "min": 60.51,
+      "max": 77.83,
+      "stdev": 3.24
+    },
+    "notify_ms": {
+      "n": 19,
+      "mean": 0.1,
+      "median": 0.09,
+      "p95": 0.18,
+      "min": 0.03,
+      "max": 0.24,
+      "stdev": 0.04
+    },
+    "generation_cancel_ms": {
+      "n": 19,
+      "mean": 3.26,
+      "median": 2.17,
+      "p95": 5.55,
+      "min": 0.93,
+      "max": 22.63,
+      "stdev": 4.76
+    },
+    "server_total_ms": {
+      "n": 19,
+      "mean": 69.01,
+      "median": 67.45,
+      "p95": 81.9,
+      "min": 61.44,
+      "max": 90.46,
+      "stdev": 6.3
+    },
+    "interrupted_while_generating_pct": 100.0,
+    "stale_chunks_total": 0,
+    "llm_stream_closed_pct": null,
+    "server_total_below_150ms_pct": 100.0,
+    "note": "Browser playback stop / e2e interruption: benchmarks/browser_benchmark.py."
+  },
+  "environment": {
+    "python": "3.11.1",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "processor": "arm",
+    "cpu_count": 8,
+    "ram_gb": 8.0
+  },
+  "rows": [
+    {
+      "iteration": 0,
+      "success": true,
+      "interrupted_turn": 1,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 64.597,
+      "notify_ms": 0.078,
+      "generation_cancel_ms": 1.449,
+      "server_total_ms": 66.047,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 1,
+      "success": true,
+      "interrupted_turn": 4,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 67.835,
+      "notify_ms": 0.241,
+      "generation_cancel_ms": 22.627,
+      "server_total_ms": 90.462,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 2,
+      "success": true,
+      "interrupted_turn": 6,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 64.847,
+      "notify_ms": 0.042,
+      "generation_cancel_ms": 1.148,
+      "server_total_ms": 65.995,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 3,
+      "success": true,
+      "interrupted_turn": 9,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 64.378,
+      "notify_ms": 0.168,
+      "generation_cancel_ms": 3.658,
+      "server_total_ms": 68.036,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 4,
+      "success": true,
+      "interrupted_turn": 12,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 66.346,
+      "notify_ms": 0.106,
+      "generation_cancel_ms": 2.169,
+      "server_total_ms": 68.516,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 5,
+      "success": true,
+      "interrupted_turn": 15,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 65.445,
+      "notify_ms": 0.117,
+      "generation_cancel_ms": 1.771,
+      "server_total_ms": 67.216,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 6,
+      "success": false,
+      "error": "timeout: ",
+      "class": "FAILED"
+    },
+    {
+      "iteration": 7,
+      "success": true,
+      "interrupted_turn": 18,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 60.507,
+      "notify_ms": 0.029,
+      "generation_cancel_ms": 0.931,
+      "server_total_ms": 61.438,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 8,
+      "success": true,
+      "interrupted_turn": 20,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 64.731,
+      "notify_ms": 0.108,
+      "generation_cancel_ms": 2.163,
+      "server_total_ms": 66.893,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 9,
+      "success": true,
+      "interrupted_turn": 23,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 77.835,
+      "notify_ms": 0.102,
+      "generation_cancel_ms": 3.112,
+      "server_total_ms": 80.947,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 10,
+      "success": true,
+      "interrupted_turn": 25,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 64.876,
+      "notify_ms": 0.092,
+      "generation_cancel_ms": 3.453,
+      "server_total_ms": 68.328,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 11,
+      "success": true,
+      "interrupted_turn": 28,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 65.677,
+      "notify_ms": 0.082,
+      "generation_cancel_ms": 1.524,
+      "server_total_ms": 67.201,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 12,
+      "success": true,
+      "interrupted_turn": 31,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 65.794,
+      "notify_ms": 0.087,
+      "generation_cancel_ms": 1.655,
+      "server_total_ms": 67.449,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 13,
+      "success": true,
+      "interrupted_turn": 34,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 64.824,
+      "notify_ms": 0.092,
+      "generation_cancel_ms": 2.211,
+      "server_total_ms": 67.035,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 14,
+      "success": true,
+      "interrupted_turn": 36,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 64.861,
+      "notify_ms": 0.106,
+      "generation_cancel_ms": 3.551,
+      "server_total_ms": 68.413,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 15,
+      "success": true,
+      "interrupted_turn": 39,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 66.246,
+      "notify_ms": 0.085,
+      "generation_cancel_ms": 2.751,
+      "server_total_ms": 68.997,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 16,
+      "success": true,
+      "interrupted_turn": 41,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 64.35,
+      "notify_ms": 0.085,
+      "generation_cancel_ms": 1.801,
+      "server_total_ms": 66.15,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 17,
+      "success": true,
+      "interrupted_turn": 44,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 65.457,
+      "notify_ms": 0.067,
+      "generation_cancel_ms": 1.356,
+      "server_total_ms": 66.813,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 18,
+      "success": true,
+      "interrupted_turn": 46,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 65.371,
+      "notify_ms": 0.094,
+      "generation_cancel_ms": 2.28,
+      "server_total_ms": 67.65,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    },
+    {
+      "iteration": 19,
+      "success": true,
+      "interrupted_turn": 49,
+      "reason": "barge_in",
+      "was_speaking": true,
+      "generation_still_running": true,
+      "detection_ms": 65.302,
+      "notify_ms": 0.116,
+      "generation_cancel_ms": 2.318,
+      "server_total_ms": 67.62,
+      "stale_chunks": 0,
+      "in_flight_at_cancel": 0,
+      "llm_stream_closed": null,
+      "providers": {
+        "llm": "ollama:llama3.2:1b [LOCAL]",
+        "tts": "sherpa_piper:en_US-amy-low/cpu [LOCAL]"
+      },
+      "class": "REAL"
+    }
+  ]
+}
