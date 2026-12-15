@@ -1,8 +1,10 @@
-# Real-Time Multimodal Voice Agent (Sub-500 ms Video-to-Speech Streaming), v3
+# Real-Time Multimodal Voice Agent (Sub-500 ms Video-to-Speech Streaming)
 
 A browser voice assistant that listens through the microphone and watches through the webcam. It detects speech with Silero VAD, filters video to the informative frames, answers with streamed speech, and stops instantly when you talk over it. Everything runs on asyncio + WebSockets, with swappable local or API model adapters.
 
-**Read first:** [`CHANGES_V3.md`](CHANGES_V3.md) (v3 code improvements + evidence) · [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) (design, methodology, results, limitations) · [`AUDIT_REPORT.md`](AUDIT_REPORT.md) (what v1 got wrong and what v2 changed) · [`reports/results/SUMMARY.md`](reports/results/SUMMARY.md) (all numbers).
+**Read first:** [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) — design, methodology, results and limitations. Then [`reports/results/`](reports/results/) for the raw measurement files.
+
+*Development history, kept for transparency:* [`AUDIT_REPORT.md`](AUDIT_REPORT.md) (audit of the pre-upgrade baseline) · [`CHANGES_V3.md`](CHANGES_V3.md) · [`FIX_SUMMARY.md`](FIX_SUMMARY.md) · [`HANDOFF_FIX_REPORT.md`](HANDOFF_FIX_REPORT.md). **These predate the real-model measurements and their latency figures are superseded by the technical report.**
 
 > **Status, plainly.**
 > * **Every provider real, measured on an M1 MacBook Air (8 GB):** Silero VAD, Moonshine ASR, Piper TTS and `llama3.2:1b` on Ollama (100% on GPU). These are the project's first all-`REAL` benchmark runs; earlier figures in the git history used a token simulator for the LLM.
@@ -139,13 +141,17 @@ pytest -v          # 192 tests
 The suite covers VAD, ingestion, the frame filter (including small-object retention), conversation and chunking, the endpoint policy and speculative turns, barge-in and continuation merge. It runs the adapters against a real HTTP server imitating OpenAI and Ollama (streaming, timeouts, HTTP 500, disconnects, JPEG and WAV payloads, cancellation observed by the server). It also covers the real Moonshine ASR (WER on LibriSpeech), real Piper TTS (including cancellation), concurrent users, disconnects, and a headless-Chrome test of the real frontend. Tests skip automatically when espeak-ng, the models, or Playwright/Chrome are missing.
 
 ## Known limitations
-* No real LLM/VLM inference and no faster-whisper run were possible in the build environment (hosts blocked, no GPU). The headline TTFAB figures use a simulated LLM.
+* **Sub-500 ms TTFAB is not met on this hardware** (733 ms median). The cause is isolated, not unexplained: LLM prompt prefill, traced to prefix-cache invalidation by the sliding conversation window (report §12.6). The pipeline around it accounts for only ~380 ms.
+* **8 GB is the practical ceiling.** The machine cannot hold two Ollama models plus ASR, TTS, a browser and the benchmark harness. Vision routing was therefore disabled during the latency runs, and three contended runs are retained but excluded from every claim (report §12.1).
+* **faster-whisper and the OpenAI-compatible adapters were never run** — no CUDA on this machine, no API key. They are implemented and protocol-tested against a fake HTTP server, nothing more.
+* **The RTX 4090 path is configured but unmeasured** (`configs/mac_plus_rtx4090.env`).
+* **A context-size defect affects image turns**: the vision model inherits the text model's `num_ctx` unless `VISION_LLM_NUM_CTX` is set (report §12.7).
 * Silence-based endpointing cannot be both fast and safe (`endpoint_eval`). Even fixed 400 ms cuts off 37.5% of hesitant utterances in the synthetic corpus. Continuation merge recovers from cut-offs at the cost of a brief false start.
-* The speech corpus is synthetic (espeak-ng); results should be re-measured on recorded human speech.
+* The speech and endpointing corpus is synthetic (espeak-ng); results should be re-measured on recorded human speech.
 * The streaming Zipformer is fast but weak, and empty on synthetic speech, so it is not the default.
 * Barge-in has no speaker verification: use headphones or keep echo cancellation on.
-* Single process; four concurrent sessions saturate 2 vCPUs (`profiling_results.json`).
-* Docker images were not built.
+* Single process; models are shared and serialised per instance under concurrency (`profiling_results.json`).
+* Docker images were not built — the build environment had no Docker daemon.
 
 ## Project layout
 ```
